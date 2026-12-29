@@ -46,7 +46,7 @@ public class AutonTest extends LinearOpMode {
 
         sleep(500);
 
-       // libraryAuton.turnLeft(50, .2);
+        libraryAuton.turnLeft(90, .2);
 
     }
 }

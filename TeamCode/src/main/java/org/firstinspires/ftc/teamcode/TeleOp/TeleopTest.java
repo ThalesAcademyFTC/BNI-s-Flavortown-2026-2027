@@ -53,23 +53,19 @@ public class TeleopTest extends OpMode {
 
         telemetry.update();
 
-        /*limelight = libraryMain.hwMap.get(Limelight3A.class, "Limelight");
+        limelight = libraryMain.hwMap.get(Limelight3A.class, "Limelight");
         limelight.setPollRateHz(100); // Sets to check for data 100 times every second
         limelight.start(); // Tells Limelight to start looking
 
 
         LLResult result = limelight.getLatestResult();
-        List<LLResultTypes.FiducialResult> fiducials = result.getFiducialResults();
-        for (LLResultTypes.FiducialResult fiducial : fiducials) {
-            int id = fiducial.getFiducialId(); // The ID number of the fiducial
-            double x = fiducial.getTargetXDegrees(); // Where it is (left-right)
-            double y = fiducial.getTargetYDegrees(); // Where it is (up-down)
-            Pose3D distance = fiducial.getRobotPoseFieldSpace();
-            telemetry.addData("Fiducial " + id, "is " + x + " units away from center");
+        //List<LLResultTypes.FiducialResult> fiducials = result.getFiducialResults();
+        if (result.isValid() && result != null) {
+            double tx = result.getTx(); // How far left or right the target is (degrees)
+            double ty = result.getTy(); // How far up or down the target is (degrees)
+            telemetry.addData("Target X", tx);
+            telemetry.addData("Target Y", ty);
         }
-
-
-         */
 
     }
 }

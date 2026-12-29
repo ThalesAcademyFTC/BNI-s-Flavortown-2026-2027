@@ -401,11 +401,43 @@ public class LibraryCamera {
         }
     }
 
-    public void turnTurretLeft(double x) {
+    public void turnTurretLeft(double distance, double speed) {
 
+        int TickTarget = (int) Math.round(distance);
 
+        libraryMain.turretMotor.setPower(0);
+        libraryMain.turretMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        libraryMain.turretMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+
+        libraryMain.turretMotor.setTargetPosition(-TickTarget);
+
+        libraryMain.turretMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+
+        libraryMain.turretMotor.setPower(speed);
+
+        libraryMain.turretMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+
+        boolean finished = false;
+
+        while (!finished) {
+            if (libraryMain.turretMotor.isBusy()) {
+                libraryMain.telemetry.addLine("Turret moving");
+               // telemetry.addData("Turret moving", "%7d / % 7d", libraryMain.turretMotor.getCurrentPosition(), libraryMain.turretMotor.getTargetPosition());
+            } else {
+                finished = true;
+            }
+        }
+
+        libraryMain.turretMotor.setPower(0);
+        libraryMain.turretMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        libraryMain.turretMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
     }
+
+    public void turnTurretRight(double distance, double speed) {
+        turnTurretLeft(-distance, speed);
+    }
+
     public void alignTurret(double x, double initialPosition) {
 
         libraryMain.turretMotor.setPower(0);
