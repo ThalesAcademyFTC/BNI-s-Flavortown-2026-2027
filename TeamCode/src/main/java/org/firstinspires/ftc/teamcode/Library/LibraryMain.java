@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.Library;
 
 import com.qualcomm.hardware.digitalchickenlabs.OctoQuad;
 import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
+import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.hardware.rev.Rev2mDistanceSensor;
 import com.qualcomm.hardware.rev.RevColorSensorV3;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
@@ -33,10 +34,12 @@ public class LibraryMain {
 
     public Telemetry telemetry;
 
-    public DcMotor motorFL, motorFR, motorBL, motorBR;
+    public DcMotor motorFL, motorFR, motorBL, motorBR, intakeMotor, turretMotor;
 
     public static DcMotor[] allMotors;
     public Servo servo1;
+
+    public Limelight3A limelight;
 
     public RevColorSensorV3 colorSensor;
 
@@ -88,12 +91,16 @@ public class LibraryMain {
                 motorFR = (DcMotor) hwMap.dcMotor.get("motorFR");
                 motorBL = (DcMotor) hwMap.dcMotor.get("motorBL");
                 motorBR = (DcMotor) hwMap.dcMotor.get("motorBR");
+                //intakeMotor = (DcMotor) hwMap.dcMotor.get("intakeMotor");
+                turretMotor = (DcMotor) hwMap.dcMotor.get("turretMotor");
+
+                limelight = hwMap.get(Limelight3A.class, "Limelight");
 
                 allMotors =  new DcMotor[] {motorBL, motorBR, motorFL, motorFR};
 
-               // odometryComputer = hwMap.get(OctoQuad.class, "Odometry Computer");
+                //odometryComputer = hwMap.get(OctoQuad.class, "Odometry Computer");
 
-               // odometryComputer.setSingleEncoderDirection(LEFT_ODOM, OctoQuad.EncoderDirection.REVERSE);
+                //odometryComputer.setSingleEncoderDirection(LEFT_ODOM, OctoQuad.EncoderDirection.REVERSE);
                 //odometryComputer.setSingleEncoderDirection(RIGHT_ODOM, OctoQuad.EncoderDirection.FORWARD);
                 //odometryComputer.setSingleEncoderDirection(CENTER_ODOM, OctoQuad.EncoderDirection.FORWARD);
 
@@ -104,7 +111,7 @@ public class LibraryMain {
 
 
 
-               // servo1 = hwMap.servo.get("servo1");
+                // servo1 = hwMap.servo.get("servo1");
 
                 //colorSensor = (RevColorSensorV3) hwMap.colorSensor.get("colorSensor");
         }

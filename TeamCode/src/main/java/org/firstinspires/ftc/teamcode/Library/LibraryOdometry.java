@@ -1,17 +1,12 @@
 package org.firstinspires.ftc.teamcode.Library;
 
-import static org.firstinspires.ftc.teamcode.Library.LibraryMain.allMotors;
-
-import com.qualcomm.robotcore.hardware.DcMotor;
-import com.qualcomm.robotcore.hardware.DcMotorEx;
-
 import org.firstinspires.ftc.robotcore.external.navigation.Pose3D;
 
 public class LibraryOdometry {
 
-    public LibraryMain libraryMain;
-
     public LibraryTeleOp libraryTeleOp;
+
+    public LibraryMain libraryMain;
 
     public LibraryAuton libraryAuton;
 
@@ -65,17 +60,13 @@ public class LibraryOdometry {
 
     public void distanceFromStart() {
 
-        double leftEncoderPose = libraryMain.odometryComputer.readSinglePosition_Caching(libraryMain.LEFT_ODOM);
-        double rightEncoderPose = libraryMain.odometryComputer.readSinglePosition_Caching(libraryMain.RIGHT_ODOM);
-        double centerEncoderPose = libraryMain.odometryComputer.readSinglePosition_Caching(libraryMain.CENTER_ODOM);
+        double leftEncoderPos = libraryMain.odometryComputer.readSinglePosition_Caching(libraryMain.LEFT_ODOM) - preLeftEncoderPos;
+        double rightEncoderPos = libraryMain.odometryComputer.readSinglePosition_Caching(libraryMain.RIGHT_ODOM) - preRightEncoderPos;
+        double centerEncoderPos = libraryMain.odometryComputer.readSinglePosition_Caching(libraryMain.CENTER_ODOM) - preCenterEncoderPos;
 
-        double deltaLeftEncoderPos = leftEncoderPose - preLeftEncoderPos;
-        double deltaRightEncoderPos = rightEncoderPose - preRightEncoderPos;
-        double deltaCenterEncoderPos = centerEncoderPose - preCenterEncoderPos;
-
-        phi = (deltaLeftEncoderPos - deltaRightEncoderPos) / trackwidth;
-        double delta_middle_pos = (deltaLeftEncoderPos + deltaRightEncoderPos) / 2;
-        double delta_perp_pos = deltaCenterEncoderPos - forwardOffset * phi;
+        phi = (leftEncoderPos - rightEncoderPos) / trackwidth;
+        double delta_middle_pos = (leftEncoderPos + rightEncoderPos) / 2;
+        double delta_perp_pos = centerEncoderPos - forwardOffset * phi;
 
         deltaX = delta_middle_pos * Math.cos(heading) - delta_perp_pos * Math.sin(heading);
         deltaY = delta_middle_pos * Math.sin(heading) + delta_perp_pos * Math.cos(heading);
@@ -84,12 +75,13 @@ public class LibraryOdometry {
         y_pos += deltaY;
         heading += phi;
 
-        preLeftEncoderPos = leftEncoderPose;
-        preRightEncoderPos = rightEncoderPose;
-        preCenterEncoderPos = centerEncoderPose;
+        preCenterEncoderPos = leftEncoderPos;
+        preRightEncoderPos = rightEncoderPos;
+        preCenterEncoderPos = centerEncoderPos;
 
-        libraryMain.telemetry.addData("X position from 0: ", x_pos);
-        libraryMain.telemetry.addData("Y position from 0: ", y_pos);
-        libraryMain.telemetry.addData("Heading/Angle from 0: ", heading);
+        libraryMain.telemetry.addData("Change in x position: ", x_pos);
+        libraryMain.telemetry.addData("Change in y position: ", y_pos);
+        libraryMain.telemetry.addData("Change in heading: ", heading);
+
     }
 }

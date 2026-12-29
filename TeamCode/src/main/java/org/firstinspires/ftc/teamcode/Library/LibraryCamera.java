@@ -8,7 +8,9 @@ import static android.os.SystemClock.sleep;
 
 
 import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.hardwareMap;
+import static org.firstinspires.ftc.teamcode.Library.LibraryMain.allMotors;
 
+import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
@@ -130,14 +132,6 @@ public class LibraryCamera {
             5, 2, 3.75, 0);
     private YawPitchRollAngles cameraOrientation = new YawPitchRollAngles(AngleUnit.DEGREES,
             0, -40, 0, 0);
-
-
-    public void initializeAprilTag() {
-        limelight = hardwareMap.get(Limelight3A.class, "limelight");
-        limelight.setPollRateHz(100); // Sets to check for data 100 times every second
-        limelight.start(); // Tells Limelight to start looking
-
-    }
 
     public LLResult getDetections() {
 
@@ -336,5 +330,96 @@ public class LibraryCamera {
 
             }
         }
+    }
+
+    public LLResult tagPosition() {
+//doesnt work
+        LLResult result = limelight.getLatestResult();
+        if (result != null && result.isValid()) {
+            double tx = result.getTx(); // How far left or right the target is (degrees)
+            double ty = result.getTy(); // How far up or down the target is (degrees)
+            double ta = result.getTa(); // How big the target looks (0%-100% of the image)
+            telemetry.addData("Target X", tx);
+            telemetry.addData("Target Y", ty);
+            telemetry.addData("Target Area", ta);
+        } else {
+            telemetry.addData("Limelight", "No Targets");
+        }
+
+        return result;
+
+    }
+    public void turretMax(){
+        //works sometimes????
+
+        int position = 0;
+
+        libraryMain.turretMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+
+        if (libraryMain.turretMotor.getCurrentPosition() >= 30) {
+
+            libraryMain.turretMotor.setPower(0);
+            libraryMain.turretMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+            libraryMain.turretMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+
+            libraryMain.turretMotor.setTargetPosition(-15);
+            libraryMain.turretMotor.setPower(-.1);
+
+            libraryMain.turretMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+
+            while (libraryMain.turretMotor.isBusy()) {
+
+                libraryMain.telemetry.addData("Turret moving", "%7d / % 7d", libraryMain.turretMotor.getCurrentPosition(), libraryMain.turretMotor.getTargetPosition());
+
+            }
+
+            libraryMain.turretMotor.setPower(0);
+            libraryMain.turretMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+            libraryMain.turretMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+
+        } else if (libraryMain.turretMotor.getCurrentPosition() <= -30) {
+
+            libraryMain.turretMotor.setPower(0);
+            libraryMain.turretMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+            libraryMain.turretMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+
+            libraryMain.turretMotor.setTargetPosition(15);
+            libraryMain.turretMotor.setPower(.1);
+
+            libraryMain.turretMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+
+            while (libraryMain.turretMotor.isBusy()) {
+
+                libraryMain.telemetry.addData("Turret moving", "%7d / % 7d", libraryMain.turretMotor.getCurrentPosition(), libraryMain.turretMotor.getTargetPosition());
+
+            }
+
+            libraryMain.turretMotor.setPower(0);
+            libraryMain.turretMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+            libraryMain.turretMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+
+        }
+    }
+    public void alignTurret(double x, double initialPosition) {
+
+        libraryMain.turretMotor.setPower(0);
+        libraryMain.turretMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        libraryMain.turretMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+
+        libraryMain.turretMotor.setTargetPosition((int) (initialPosition - x));
+        libraryMain.turretMotor.setPower(.2* (x/(-x*x)));
+
+        libraryMain.turretMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+
+        while (libraryMain.turretMotor.isBusy()) {
+
+            libraryMain.telemetry.addData("Turret moving", "%7d / % 7d", libraryMain.turretMotor.getCurrentPosition(), libraryMain.turretMotor.getTargetPosition());
+
+        }
+
+        libraryMain.turretMotor.setPower(0);
+        libraryMain.turretMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        libraryMain.turretMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+
     }
 }

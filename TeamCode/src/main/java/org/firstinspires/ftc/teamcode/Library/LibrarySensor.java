@@ -52,22 +52,22 @@ public class LibrarySensor {
 
     public void turnUntilPollen(double turnDistance, double distance) {
 
-         if (isColorRGB() != colorValues.YELLOW) {
+        if (isColorRGB() != colorValues.YELLOW) {
 
-             if (((turnDistance <= distanceFrom() + 2) && (turnDistance >= distanceFrom() - 2))) {
+            if (((turnDistance <= distanceFrom() + 2) && (turnDistance >= distanceFrom() - 2))) {
 
-                 libraryAuton.moveForward(distance,.5);
+                libraryAuton.moveForward(distance,.5);
 
-             } else if (turnDistance <= distanceFrom() + 2) {
+            } else if (turnDistance <= distanceFrom() + 2) {
 
-                 libraryAuton.turn(LibraryAuton.Direction.LEFT, 1, .3);
+                libraryAuton.turn(LibraryAuton.Direction.LEFT, 1, .3);
 
-             } else {
+            } else {
 
-                 libraryAuton.turn(LibraryAuton.Direction.RIGHT, 1, .3);
+                libraryAuton.turn(LibraryAuton.Direction.RIGHT, 1, .3);
 
-             }
-         }
+            }
+        }
     }
     //Liam, Sophia [NO MIDDLE NAME] Foster, and Ryan
     public colorValues isColorRGB() {
