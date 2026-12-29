@@ -34,9 +34,9 @@ public class LibraryMain {
 
     public Telemetry telemetry;
 
-    public DcMotor motorFL, motorFR, motorBL, motorBR, turretMotor;
+    public DcMotor motorFL, motorFR, motorBL, motorBR, turretMotor, launchMotor, intakeMotor, storageMotor;
     public static DcMotor[] allMotors;
-    public Servo servo1;
+    public Servo servo1, servoLaunch;
 
     public Limelight3A limelight;
 
@@ -90,8 +90,15 @@ public class LibraryMain {
                 motorFR = (DcMotor) hwMap.dcMotor.get("motorFR");
                 motorBL = (DcMotor) hwMap.dcMotor.get("motorBL");
                 motorBR = (DcMotor) hwMap.dcMotor.get("motorBR");
-                //intakeMotor = (DcMotor) hwMap.dcMotor.get("intakeMotor");
+
+
                 turretMotor = (DcMotor) hwMap.dcMotor.get("turretMotor");
+                launchMotor = (DcMotor) hwMap.dcMotor.get("launchMotor");
+                intakeMotor = (DcMotor) hwMap.dcMotor.get("intakeMotor");
+                storageMotor = (DcMotor) hwMap.dcMotor.get("storageMotor");
+
+                servoLaunch = hwMap.servo.get("servoLaunch");
+
 
                 limelight = hwMap.get(Limelight3A.class, "Limelight");
 

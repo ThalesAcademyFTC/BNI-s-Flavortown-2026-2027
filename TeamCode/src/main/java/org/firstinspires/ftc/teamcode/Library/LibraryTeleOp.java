@@ -26,13 +26,39 @@ public class LibraryTeleOp {
         main.motorBR.setPower(motorBRPower);
     }
 
-    //launch
+    public void launchFunction(double speed){
 
-    //intake?
+        main.launchMotor.setPower(speed);
 
-    //flower function
+    }
 
-    //automatic liner upper (for shooting)
+    public void intakeFunction(double speed){
+
+        main.intakeMotor.setPower(speed);
+
+        main.storageMotor.setPower(speed);
+
+    }
+
+    public void fire(){
+
+        main.servoLaunch.getDirection();
+
+    }
+
+    public void detract(){
+
+        main.servoLaunch.getDirection();
+
+    }
+
+    //public void flowerFunction()
+        // flower function?
+
+
+    //public void autoLineUp()
+       //automatic line up (for shooting)
+
 
 
 

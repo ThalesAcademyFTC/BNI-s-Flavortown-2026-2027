@@ -4,7 +4,6 @@ package org.firstinspires.ftc.teamcode.TeleOp;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
-import com.qualcomm.robotcore.hardware.DcMotor;
 
 import org.firstinspires.ftc.teamcode.Library.LibraryAuton;
 import org.firstinspires.ftc.teamcode.Library.LibraryCamera;
@@ -20,74 +19,61 @@ public class Teleop extends OpMode {
 
     public LibraryTeleOp libraryTeleOp;
 
-    public LibrarySensor librarySensor;
+     public LibrarySensor librarySensor;
 
-    public LibraryCamera libraryCamera;
+     public LibraryCamera libraryCamera;
 
-    public LibraryAuton libraryAuton;
+     public LibraryAuton libraryAuton;
 
-    public Limelight3A limelight;
+     public Limelight3A limelight;
 
-    public AprilTagPoseFtc pose;
+     public AprilTagPoseFtc pose;
 
-    double speed = .4;
+     double speed = .4;
 
-    boolean BOOlean = true;
+     boolean BOOlean = true;
 
-    public void init() {
+     public void init() {
 
-        libraryMain = new LibraryMain(this, LibraryMain.Drive.MAIN);
+         libraryMain = new LibraryMain(this, LibraryMain.Drive.MAIN);
 
-        librarySensor = new LibrarySensor(libraryMain, libraryTeleOp, libraryAuton);
+         librarySensor = new LibrarySensor(libraryMain, libraryTeleOp, libraryAuton);
 
-        libraryAuton = new LibraryAuton(libraryMain, libraryTeleOp);
+         libraryAuton = new LibraryAuton(libraryMain, libraryTeleOp);
 
-        libraryCamera = new LibraryCamera(this, libraryMain,librarySensor,libraryAuton,limelight);
+         libraryCamera = new LibraryCamera(this, libraryMain,librarySensor,libraryAuton,limelight);
 
-        libraryTeleOp = new LibraryTeleOp(libraryMain);
+         libraryTeleOp = new LibraryTeleOp(libraryMain);
 
-        libraryMain.telemetry.addData("Degrees of Turret", libraryMain.turretMotor.getCurrentPosition());
-
-        // libraryCamera.initializeAprilTag();
-    }
+         //libraryCamera.initializeAprilTag();
+     }
 
 
-    public void loop() {
+     public void loop() {
 
-        libraryMain.turretMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+         //pose = libraryCamera.tagReferencePositionFromBlue();
 
-        telemetry.update();
+         //no comment <3
 
-        BOOlean = true;
+         double x = (gamepad1.left_stick_x*.75);
+         double y = (-gamepad1.left_stick_y*.75);
+         double turn = (gamepad1.right_stick_x*.75);
 
-        //pose = libraryCamera.tagReferencePositionFromBlue();
+         libraryTeleOp.robotMovement(x,y,turn);
 
-        //no comment
+         libraryTeleOp.launchFunction(gamepad2.right_trigger);
 
-        double x = (gamepad1.left_stick_x * .75);
-        double y = (-gamepad1.left_stick_y * .75);
-        double turn = (gamepad1.right_stick_x * .75);
+         if (gamepad2.right_stick_y < -.1){
 
-        libraryTeleOp.robotMovement(x, y, turn);
-
-        libraryCamera.turretMax();
-
-
-
-        /* if (gamepad1.right_trigger > .5) {
-
-             libraryMain.intakeMotor.setPower(1);
-
-         } else if (gamepad1.left_trigger > .5) {
-
-             libraryMain.intakeMotor.setPower(-1);
-
-         } else {
-
-             libraryMain.intakeMotor.setPower(0);
+            libraryTeleOp.intakeFunction(speed);
 
          }
-*/
-    }
-}
+         else if (gamepad2.right_stick_y > .1){
 
+             libraryTeleOp.intakeFunction(-speed);
+
+         }
+
+     }
+
+ }
