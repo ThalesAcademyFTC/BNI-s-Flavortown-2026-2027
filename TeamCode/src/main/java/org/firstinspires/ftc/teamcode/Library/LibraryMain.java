@@ -34,8 +34,7 @@ public class LibraryMain {
 
     public Telemetry telemetry;
 
-    public DcMotor motorFL, motorFR, motorBL, motorBR, intakeMotor, turretMotor;
-
+    public DcMotor motorFL, motorFR, motorBL, motorBR, turretMotor;
     public static DcMotor[] allMotors;
     public Servo servo1;
 

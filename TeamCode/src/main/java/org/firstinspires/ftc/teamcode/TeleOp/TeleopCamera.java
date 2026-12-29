@@ -66,9 +66,9 @@ public class TeleopCamera extends OpMode {
                 double ty = result.getTy(); // How far up or down the target is (degrees)
                 double ta = result.getTa(); // How big the target looks (0%-100% of the image)
                 if (tx > 3) {
-                    libraryAuton.turnLeft(Math.abs(tx), .2);
+                 //   libraryAuton.turnTurretLeft(Math.abs(tx), .2);
                 } else if (tx < -3) {
-                    libraryAuton.turnRight(Math.abs(tx), .2);
+                   // libraryAuton.turnTurretRight(Math.abs(tx), .2);
                 } else {
                     libraryMain.turretMotor.setPower(0);
                 }

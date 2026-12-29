@@ -148,7 +148,7 @@ public class LibraryCamera {
         }
         return result;
     }
-    public detectedId detectID() {
+   /* public detectedId detectID() {
         detectedId idDetected = detectedId.UNKNOWN;
         ArrayList<org.firstinspires.ftc.vision.apriltag.AprilTagDetection> currentDetections = aprilTag.getDetections();
         for (AprilTagDetection detection : currentDetections) {
@@ -331,7 +331,7 @@ public class LibraryCamera {
             }
         }
     }
-
+*/
     public LLResult tagPosition() {
 //doesnt work
         LLResult result = limelight.getLatestResult();
@@ -399,6 +399,12 @@ public class LibraryCamera {
             libraryMain.turretMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
         }
+    }
+
+    public void turnTurretLeft(double x) {
+
+
+
     }
     public void alignTurret(double x, double initialPosition) {
 

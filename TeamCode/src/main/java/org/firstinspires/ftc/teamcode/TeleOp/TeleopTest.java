@@ -71,7 +71,5 @@ public class TeleopTest extends OpMode {
 
          */
 
-        libraryAuton.turnLeft(50, .2);
-
     }
 }

@@ -29,24 +29,24 @@ public class AutonTest extends LinearOpMode {
 
         libraryMain = new LibraryMain(this, LibraryMain.Drive.MAIN);
 
-        libraryAuton = new LibraryAuton(libraryMain, libraryTeleOp);
+        libraryTeleOp = new LibraryTeleOp(libraryMain);
 
-        libraryCamera = new LibraryCamera(this ,libraryMain, librarySensor, libraryAuton);
+        libraryAuton = new LibraryAuton(libraryMain, libraryTeleOp);
 
         librarySensor = new LibrarySensor(libraryMain, libraryTeleOp, libraryAuton);
 
-        libraryTeleOp = new LibraryTeleOp(libraryMain);
+        libraryCamera = new LibraryCamera(this ,libraryMain, librarySensor, libraryAuton);
+
 
         waitForStart();
 
-        libraryAuton.moveForward(10, .5);
+        //libraryAuton.turnLeft(50, .2);
+
+        libraryAuton.moveForward(10,.2);
 
         sleep(500);
 
-        libraryAuton.move(LibraryAuton.Direction.FORWARD, 10, .5);
+       // libraryAuton.turnLeft(50, .2);
 
-        sleep(500);
-//twas the night of halloween eve
-        libraryAuton.moveDiagonal(LibraryAuton.diagonalMove.FL, 10, .5);
     }
 }
