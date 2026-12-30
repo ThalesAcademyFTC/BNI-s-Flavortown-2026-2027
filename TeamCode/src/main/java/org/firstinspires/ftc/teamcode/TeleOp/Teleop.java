@@ -4,6 +4,7 @@ package org.firstinspires.ftc.teamcode.TeleOp;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.Library.LibraryAuton;
 import org.firstinspires.ftc.teamcode.Library.LibraryCamera;
@@ -29,6 +30,10 @@ public class Teleop extends OpMode {
 
      public AprilTagPoseFtc pose;
 
+     private ElapsedTime runtime = new ElapsedTime();
+
+     double triggerTime = 0;
+
      double speed = .4;
 
      boolean BOOlean = true;
@@ -45,7 +50,16 @@ public class Teleop extends OpMode {
 
          libraryTeleOp = new LibraryTeleOp(libraryMain);
 
+         //libraryMain.servoLaunch.setPosition(.3);
+
          //libraryCamera.initializeAprilTag();
+     }
+
+
+     public void start(){
+
+         runtime.reset();
+
      }
 
 
@@ -63,17 +77,57 @@ public class Teleop extends OpMode {
 
          libraryTeleOp.launchFunction(gamepad2.right_trigger);
 
+         if (gamepad2.left_trigger > .1 && triggerTime == 0){
+
+           triggerTime = runtime.milliseconds();
+           libraryTeleOp.launchFunction(0.5);
+
+         } else if ((runtime.milliseconds() - triggerTime) > libraryTeleOp.launchTime){
+
+             libraryTeleOp.fire();
+             triggerTime = 0;
+         }
+
+
          if (gamepad2.right_stick_y < -.1){
 
             libraryTeleOp.intakeFunction(speed);
 
-         }
-         else if (gamepad2.right_stick_y > .1){
+         } else if (gamepad2.right_stick_y > .1){
 
              libraryTeleOp.intakeFunction(-speed);
 
          }
 
+         if (gamepad2.dpad_up) {
+
+             libraryTeleOp.fire();
+
+         } else if (gamepad2.dpad_down) {
+
+             libraryTeleOp.unFire();
+
+         }
+
+         if(gamepad2.left_stick_x < -.1){
+
+             libraryTeleOp.turretFunction(-speed);
+
+         } else if (gamepad2.left_stick_x > .1){
+
+             libraryTeleOp.turretFunction(speed);
+
+         }
+
+         if(gamepad2.xWasPressed()){
+
+             libraryTeleOp.launchFunction(0);
+
+         } else if (gamepad2.yWasPressed()){
+
+             libraryTeleOp.unFire();
+
+         }
      }
 
  }

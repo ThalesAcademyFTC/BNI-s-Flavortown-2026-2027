@@ -4,11 +4,15 @@ package org.firstinspires.ftc.teamcode.Library;
 //we love billy dignam
 public class LibraryTeleOp {
 
-    public LibraryMain main;
+    public LibraryMain libraryMain;
+
+    public double launchSpeed = 0.5;
+
+    public int launchTime = 2000;
 
     public LibraryTeleOp (LibraryMain libMain) {
 
-        this.main = libMain;
+        this.libraryMain = libMain;
     }
 
     public void robotMovement(double x, double y, double turn){
@@ -20,37 +24,54 @@ public class LibraryTeleOp {
         double motorFRPower = (y - x - turn) / denominator;
         double motorBRPower = (y + x - turn) / denominator;
 
-        main.motorFL.setPower(motorFLPower);
-        main.motorBL.setPower(motorBLPower);
-        main.motorFR.setPower(motorFRPower);
-        main.motorBR.setPower(motorBRPower);
+        libraryMain.motorFL.setPower(motorFLPower);
+        libraryMain.motorBL.setPower(motorBLPower);
+        libraryMain.motorFR.setPower(motorFRPower);
+        libraryMain.motorBR.setPower(motorBRPower);
+    }
+
+
+    public void turretFunction(double speed){
+
+        libraryMain.turretMotor.setPower(speed);
+
     }
 
     public void launchFunction(double speed){
 
-        main.launchMotor.setPower(speed);
+        libraryMain.launchMotor.setPower(speed);
 
+    }
+
+    public void launch (int timing){
+
+        // turn on launch motor
+        libraryMain.launchMotor.setPower(launchSpeed);
+        // after a couple of seconds, turn on other motor?
+        fire();
     }
 
     public void intakeFunction(double speed){
 
-        main.intakeMotor.setPower(speed);
+        libraryMain.intakeMotor.setPower(speed);
 
-        main.storageMotor.setPower(speed);
+        //libraryMain.storageMotor.setPower(speed);
 
     }
 
     public void fire(){
 
-        main.servoLaunch.getDirection();
+        libraryMain.storageMotor.setPower(launchSpeed);
 
     }
 
-    public void detract(){
+    public void unFire(){
 
-        main.servoLaunch.getDirection();
+        libraryMain.storageMotor.setPower(0);
 
     }
+
+
 
     //public void flowerFunction()
         // flower function?
