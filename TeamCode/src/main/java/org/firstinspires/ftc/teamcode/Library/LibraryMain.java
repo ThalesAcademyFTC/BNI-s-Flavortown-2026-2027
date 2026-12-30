@@ -38,7 +38,7 @@ public class LibraryMain {
 
     public DcMotorEx turretMotor;
     public static DcMotor[] allMotors;
-    public Servo servo1, servoLaunch;
+    public Servo servo1;
 
     public Limelight3A limelight;
 
@@ -99,7 +99,10 @@ public class LibraryMain {
                 intakeMotor = (DcMotor) hwMap.dcMotor.get("intakeMotor");
                 storageMotor = (DcMotor) hwMap.dcMotor.get("storageMotor");
 
-                servoLaunch = hwMap.servo.get("servoLaunch");
+                /*servoLaunch = hwMap.servo.get("servoLaunch");
+                They said that they are noy using a servo anymore
+                 */
+
 
 
                 limelight = hwMap.get(Limelight3A.class, "Limelight");
