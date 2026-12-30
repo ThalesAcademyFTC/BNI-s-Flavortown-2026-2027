@@ -11,6 +11,7 @@ import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.har
 import static org.firstinspires.ftc.teamcode.Library.LibraryMain.allMotors;
 
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
@@ -406,31 +407,30 @@ public class LibraryCamera {
         int TickTarget = (int) Math.round(distance);
 
         libraryMain.turretMotor.setPower(0);
-        libraryMain.turretMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-        libraryMain.turretMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        libraryMain.turretMotor.setMode(DcMotorEx.RunMode.STOP_AND_RESET_ENCODER);
+        libraryMain.turretMotor.setMode(DcMotorEx.RunMode.RUN_WITHOUT_ENCODER);
 
         libraryMain.turretMotor.setTargetPosition(-TickTarget);
 
-        libraryMain.turretMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        libraryMain.turretMotor.setMode(DcMotorEx.RunMode.STOP_AND_RESET_ENCODER);
 
         libraryMain.turretMotor.setPower(speed);
 
-        libraryMain.turretMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+        libraryMain.turretMotor.setMode(DcMotorEx.RunMode.RUN_TO_POSITION);
 
         boolean finished = false;
 
         while (!finished) {
             if (libraryMain.turretMotor.isBusy()) {
-                libraryMain.telemetry.addLine("Turret moving");
-               // telemetry.addData("Turret moving", "%7d / % 7d", libraryMain.turretMotor.getCurrentPosition(), libraryMain.turretMotor.getTargetPosition());
+                libraryMain.telemetry.addData("Turret moving", "%7d / % 7d", libraryMain.turretMotor.getCurrentPosition(), libraryMain.turretMotor.getTargetPosition());
             } else {
                 finished = true;
             }
         }
 
         libraryMain.turretMotor.setPower(0);
-        libraryMain.turretMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-        libraryMain.turretMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        libraryMain.turretMotor.setMode(DcMotorEx.RunMode.STOP_AND_RESET_ENCODER);
+        libraryMain.turretMotor.setMode(DcMotorEx.RunMode.RUN_WITHOUT_ENCODER);
 
     }
 
@@ -458,6 +458,8 @@ public class LibraryCamera {
         libraryMain.turretMotor.setPower(0);
         libraryMain.turretMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         libraryMain.turretMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+
+
 
     }
 }

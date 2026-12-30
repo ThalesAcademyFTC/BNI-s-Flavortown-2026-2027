@@ -35,7 +35,7 @@ public class TeleopTest extends OpMode {
 
     public void init() {
 
-        libraryMain = new LibraryMain(this, LibraryMain.Drive.MAIN);
+        libraryMain = new LibraryMain(this, LibraryMain.Drive.TEST);
 
         libraryTeleOp = new LibraryTeleOp(libraryMain);
 
@@ -45,15 +45,16 @@ public class TeleopTest extends OpMode {
 
         libraryCamera = new LibraryCamera(this, libraryMain, librarySensor, libraryAuton, limelight);
 
-        telemetry.addData("Turret position", libraryMain.turretMotor.getCurrentPosition());
+        //telemetry.addData("Turret position", libraryMain.turretMotor.getCurrentPosition());
     }
 
 
     public void loop() {
+        telemetry.addData("Turret position", libraryMain.turretMotor.getCurrentPosition());
 
         telemetry.update();
 
-        limelight = libraryMain.hwMap.get(Limelight3A.class, "Limelight");
+        /*limelight = libraryMain.hwMap.get(Limelight3A.class, "Limelight");
         limelight.setPollRateHz(100); // Sets to check for data 100 times every second
         limelight.start(); // Tells Limelight to start looking
 
@@ -66,6 +67,8 @@ public class TeleopTest extends OpMode {
             telemetry.addData("Target X", tx);
             telemetry.addData("Target Y", ty);
         }
+
+         */
 
     }
 }

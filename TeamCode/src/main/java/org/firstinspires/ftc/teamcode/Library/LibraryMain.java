@@ -34,7 +34,9 @@ public class LibraryMain {
 
     public Telemetry telemetry;
 
-    public DcMotor motorFL, motorFR, motorBL, motorBR, turretMotor, launchMotor, intakeMotor, storageMotor;
+    public DcMotor motorFL, motorFR, motorBL, motorBR, launchMotor, intakeMotor, storageMotor;
+
+    public DcMotorEx turretMotor;
     public static DcMotor[] allMotors;
     public Servo servo1, servoLaunch;
 
@@ -92,7 +94,7 @@ public class LibraryMain {
                 motorBR = (DcMotor) hwMap.dcMotor.get("motorBR");
 
 
-                turretMotor = (DcMotor) hwMap.dcMotor.get("turretMotor");
+                turretMotor = (DcMotorEx) hwMap.dcMotor.get("turretMotor");
                 launchMotor = (DcMotor) hwMap.dcMotor.get("launchMotor");
                 intakeMotor = (DcMotor) hwMap.dcMotor.get("intakeMotor");
                 storageMotor = (DcMotor) hwMap.dcMotor.get("storageMotor");
@@ -120,6 +122,20 @@ public class LibraryMain {
                 // servo1 = hwMap.servo.get("servo1");
 
                 //colorSensor = (RevColorSensorV3) hwMap.colorSensor.get("colorSensor");
+
+            case TEST:
+
+                motorFL = (DcMotor) hwMap.dcMotor.get("motorFL");
+                motorFR = (DcMotor) hwMap.dcMotor.get("motorFR");
+                motorBL = (DcMotor) hwMap.dcMotor.get("motorBL");
+                motorBR = (DcMotor) hwMap.dcMotor.get("motorBR");
+
+
+                turretMotor = (DcMotorEx) hwMap.dcMotor.get("turretMotor");
+                motorFL.setDirection(DcMotorSimple.Direction.REVERSE);
+                motorBL.setDirection(DcMotorSimple.Direction.REVERSE);
+
+
         }
 
 

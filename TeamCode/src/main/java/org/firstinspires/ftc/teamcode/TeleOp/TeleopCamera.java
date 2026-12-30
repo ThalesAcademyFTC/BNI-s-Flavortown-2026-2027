@@ -7,6 +7,7 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 
+import org.firstinspires.ftc.robotcore.external.navigation.Pose3D;
 import org.firstinspires.ftc.teamcode.Library.LibraryAuton;
 import org.firstinspires.ftc.teamcode.Library.LibraryCamera;
 import org.firstinspires.ftc.teamcode.Library.LibraryMain;
@@ -28,14 +29,23 @@ public class TeleopCamera extends OpMode {
 
     public LibraryAuton libraryAuton;
 
-    double speed = 1;
+    double speed = .5;
+
+    double sign = 0;
+    double turretPower = .15;
 
     double initialPosition;
+
+    double lastTx = 0;
+    double lastTy = 0;
+    double lastTa = 0;
+
+    double lastBearing;
 
 
     public void init() {
 
-        libraryMain = new LibraryMain(this, LibraryMain.Drive.MAIN);
+        libraryMain = new LibraryMain(this, LibraryMain.Drive.TEST);
 
         libraryTeleOp = new LibraryTeleOp(libraryMain);
 
@@ -47,11 +57,23 @@ public class TeleopCamera extends OpMode {
 
        // initialPosition = libraryMain.turretMotor.getCurrentPosition();
 
-        telemetry.addData("Turret position", libraryMain.turretMotor.getCurrentPosition());
+       // telemetry.addData("Turret position", libraryMain.turretMotor.getCurrentPosition());
     }
 
 
     public void loop() {
+
+       // telemetry.addData("Turret position", libraryMain.turretMotor.getCurrentPosition());
+        telemetry.addData("Last Tx", lastTx);
+        if (lastTx > 5 && lastTx < -5) {
+            telemetry.addData("Turret", "Aligned");
+        }
+
+        double x = (gamepad1.left_stick_x*.75);
+        double y = (-gamepad1.left_stick_y*.75);
+        double turn = (gamepad1.right_stick_x*.75);
+
+        //libraryTeleOp.robotMovement(x,y,turn);
 
         telemetry.update();
 
@@ -61,65 +83,53 @@ public class TeleopCamera extends OpMode {
 
 
         LLResult result = limelight.getLatestResult();
+        if (libraryMain.turretMotor.getPower() == 0 && result.isValid()) {
+            telemetry.addData("Turret", "Not moving");
+        }
         //List<LLResultTypes.FiducialResult> fiducials = result.getFiducialResults();
         if (result.isValid()) {
+                //Pose3D robotPose = result.getBotpose();
                 double tx = result.getTx(); // How far left or right the target is (degrees)
                 double ty = result.getTy(); // How far up or down the target is (degrees)
                 double ta = result.getTa(); // How big the target looks (0%-100% of the image)
-                if (tx > 3) {
-                    libraryCamera.turnTurretLeft(Math.abs(tx), .2);
-                } else if (tx < -3) {
-                    libraryCamera.turnTurretRight(Math.abs(tx), .2);
-                } else {
-                    libraryMain.turretMotor.setPower(0);
+                if (tx > 5) {
+                    libraryCamera.turnTurretLeft(Math.abs(tx)*.8, speed);
+                    telemetry.addLine("Turret is moving right...");
+                } else if (tx < -5) {
+                    libraryCamera.turnTurretRight(Math.abs(tx)*.8, speed);
+                    telemetry.addLine("Turret is moving left...");
+                } else if (((tx < 5 && tx > -5) || ((lastTx < 5 && lastTx > -5) && libraryMain.turretMotor.getPower() == 0))) {
+                    //telemetry.addLine("Turret is aligned");
+                    telemetry.addData("Target X", tx);
+                    telemetry.addData("Target Y", ty);
+                    telemetry.addData("Target Area", ta);
                 }
-
 
                 telemetry.addData("Target X", tx);
                 telemetry.addData("Target Y", ty);
                 telemetry.addData("Target Area", ta);
+
+                lastTx = tx;
+                lastTy = ty;
+                lastTa = ta;
+                //lastBearing = robotPose.getOrientation().getYaw();
+
         } else {
-            telemetry.addData("Limelight", "No Targets");
-            if (libraryMain.turretMotor.getCurrentPosition() >= 3) {
-                libraryMain.turretMotor.setPower(0);
-                libraryMain.turretMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-                libraryMain.turretMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-
-                libraryMain.turretMotor.setTargetPosition(-15);
-                libraryMain.turretMotor.setPower(-.1);
-
-                libraryMain.turretMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-
-                while (libraryMain.turretMotor.isBusy()) {
-
-                    libraryMain.telemetry.addData("Turret moving", "%7d / % 7d", libraryMain.turretMotor.getCurrentPosition(), libraryMain.turretMotor.getTargetPosition());
-
-                }
-
-                libraryMain.turretMotor.setPower(0);
-                libraryMain.turretMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-                libraryMain.turretMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-            } else if (libraryMain.turretMotor.getCurrentPosition() <= -3) {
-                libraryMain.turretMotor.setPower(0);
-                libraryMain.turretMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-                libraryMain.turretMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-
-                libraryMain.turretMotor.setTargetPosition(15);
-                libraryMain.turretMotor.setPower(.1);
-
-                libraryMain.turretMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-
-                while (libraryMain.turretMotor.isBusy()) {
-
-                    libraryMain.telemetry.addData("Turret moving", "%7d / % 7d", libraryMain.turretMotor.getCurrentPosition(), libraryMain.turretMotor.getTargetPosition());
-
-                }
-
-                libraryMain.turretMotor.setPower(0);
-                libraryMain.turretMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-                libraryMain.turretMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+            telemetry.addData("Limelight", "No Targets; Searching For Targets...");
+            if (!result.isValid()) {
+                libraryMain.turretMotor.setPower(-gamepad2.left_stick_x * .25);
             }
+           /* if (!result.isValid()) {
+                libraryMain.turretMotor.setPower((lastTx/-lastTx) * -.15);
+            } else {
+                libraryMain.turretMotor.setPower(0);
+            }
+
+            */
         }
 //get bearing of the robot and if past a certain threshold move turret accordingly
+        //get lastposition of apriltag and work with the robot pose to determine turn dist
+
+
     }
 }
